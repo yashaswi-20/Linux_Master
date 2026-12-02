@@ -17,3 +17,30 @@ bandit 14 -> aaWecNkG4FhxJQxz07uiwzVP6bJiYS65
 bandit 15 -> pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7
 openssl s_client -connect localhost:30001
 bandit 16 -> kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V
+nmap -sV -p 31000-32000 localhost  ->sv->service version deltection also tells which port service ssl/tls
+bandit 17 -> 1WJHmb0k7TH4piWp9Pd0lsruErLQZrR9
+diff passwords.old passwords.new
+bandit 18 -> OQxXZjELndr90zuhOTDYBEomI0SZITXI
+ssh bandit18@bandit.labs.overthewire.org -p 2220 "cat readme"
+bandit 19 -> KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI
+Setuid
+bandit 20 -> 4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA
+nc -l -p 4444 -> ./suconnect 4444  -> send password to nc client
+tmux -> ctrl+b , % to split terminal -> then ctrl+b ,o to switch terminal
+bandit 21 -> bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY
+bandit 22 -> RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz
+bandit 23 -> gKXDTAXnIz3OBxiPjRZ2uqutUlPZrBsw
+bandit 24 -> hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv
+bandit 25 -> SoHfqMOEqIX2IYKVciZxvgpR9a2Djx4P
+:set shell=/bin/bash  -> change shell in vi
+bandit 26 -> jHdv2ELQhT22BkprMNDjybZDAkw1zeBJ
+bandit 27 -> STJLJBRRphMxKB392CT4iOr5CbzPU9ER
+bandit 28 -> y8Yd2ssKcpHpud7UvOSOxwamRMzIGIeQ
+bandit 29 -> Em7eGtqaMySwNFjCpwzzHhLhospOcdt0
+git show <commit_id>
+git log -p  --> -p (patch) show line by line code change
+bandit 30 -> jq9Dfg2rXsfYsWMgFuKlXhphjdH7USgX
+bandit 31 -> 82NkymblpGBYmIXG6ZQ8YldBYstHpfUf
+bandit 32 -> pWuj5jBQ6IgV0NXwiH6g1pXRF8S1YvbT
+$0 -> go from uppershell to normal bin/bash
+bandit 33 ->u4P2CyPOwPGLe94RdD9Uo2FxFwvnFswM

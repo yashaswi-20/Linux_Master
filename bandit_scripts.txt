@@ -1,0 +1,46 @@
+22 ->
+
+#!/bin/bash
+
+myname=$(whoami)
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
+
+
+24 ->
+
+
+#!/bin/bash
+
+shopt -s nullglob
+
+myname=$(whoami)
+
+cd /var/spool/"$myname"/foo || exit
+echo "Executing and deleting all scripts in /var/spool/$myname/foo:"
+
+for i in * .*;
+do
+if [ "$i" != "." ] && [ "$i" != ".." ];
+then
+echo "Handling $i"
+owner="$(stat --format "%U" "./$i")"
+if [ "${owner}" = "bandit23" ] && [ -f "$i" ]; then
+timeout -s 9 60 "./$i"
+fi
+rm -rf "./$i"
+fi
+done
+
+
+25 ->
+
+pass="hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv"
+{
+  for pin in {0000..9999}; do
+    printf '%s %s\n' "$pass" "$pin"
+  done
+} | nc localhost 30002 | grep -v "Wrong!"

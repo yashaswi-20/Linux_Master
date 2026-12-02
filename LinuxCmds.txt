@@ -14,18 +14,19 @@ certbot ->for https tls certification in azure
 
 //Networking
 
+getent hosts stlb01  -> to get remote host ip (stlb01 -> loadbalancer in kodekloud)
 ifconfig
 netstat -tulnp  -> port currently being used
 traceroute -> ip hop tracing
 mtr -> ping & traceroute combined
 nslookup -> ip of a website
-telnet / nc-> with portno  (check if some port is open in remote server from local mechine)
+telnet / nc-> with portno  (check if some port is open in remote server from local mechine) -> nc is for automation/scripting
         telnet localhost 30000  -> start tcp handshake and wait for input
 openssl s_client -connect localhost:30001   -> same as telnet but for ssl/Tls security
 hostname
 ip
 iwconfig ->wireless connection
-ss-> network stats
+ss -tulnp -> network stats / all the active listing ports
 arp-> router mac address
 dig ->dig deeper inside a url
 whois-> tells info of domain/registry for url
@@ -34,6 +35,7 @@ curl https://dummyjson.com/products | jq      ->iq to show json res beautifully
 wget -> works like curl but used to download via link from internet
 iptables -> show iptable
 watch -> run a command every 2 minutes like watch df -h
+nmap -sV -p 31000-32000 localhost   -> range of ports
 
 // log handling
 awk ->query inside log file but need csv or tsv data comma ,tab seperated data
@@ -60,6 +62,8 @@ tail -n 10 auth.log
 
 // interesting one
 
+
+stty rows 5 cols 80  -> set terminal rows and cols
 alias lh='ls -lah'   -> create alias for ls -lah to lh
 crontab -e     -> create cronjob
 crontab -l  -> view cronjob
@@ -96,6 +100,7 @@ find inhere -type f -size 1033c ! -executable    -> find human-readable  ,1033 b
                 0 -stdin ,1 -stdout ,2 -stderr ,  are descriptors
                 find / -size 33c -user bandit7 -group bandit6 2>/dev/null   ->Anything written to /dev/null is immediately discarded and vanishes.
 grep millionth data.txt  -> search millionth keyword inside data.txt
+grep -v "wrong"  -> not select line with wrong keyword
 sort data.txt | uniq -u  -> search unique line in a file here sorting is necessary since unique require identical line to be adjacent
 strings data.txt | grep '==='   ->strings + grep (best for pulling readable text out of binary files):strings extracts sequences of printable characters from binary data so you don't have to wade through raw bytes:
 
@@ -117,12 +122,8 @@ groupadd devops
 cat /etc/group
 usermod -aG devops yashaswi
 
-
-
-
-
-
 user permisssion ,  ssh , database connection , scp (copy file from local to remote mechine ) , background job allotment how to do ,  ec2 ,s3, iam
+
 
 
 
